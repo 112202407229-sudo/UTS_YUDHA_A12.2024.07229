@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artikel - Kiztore</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/JavaScript"src="js/atur1.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .light-mode {
+      background-color: #f9fafb;
+      color: #111827;
+    }
+    
+    .dark-mode {
+      background-color: #111827;
+      color: #f9fafb;
+    }
+    
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+    
+    .page {
+      display: none;
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    
+    .faq-answer.open {
+      max-height: 500px;
+    }
+    <script type="text/JavaScript"src="js/atur1.js"></script>
+  </style>
+</head>
+<body class="light-mode transition-colors duration-300">
+
+  <!-- NAVBAR -->
+  <nav class="bg-purple-700 dark:bg-purple-900 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+            <span class="text-purple-700 font-bold text-xl">K</span>
+          </div>
+          <div>
+            <h1 class="font-bold text-xl">Kiztore</h1>
+            <p class="text-xs text-purple-200">Sahabat Para Gamers</p>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-6">
+          <a href="index.html" class="hover:text-purple-200 font-medium transition">Beranda</a>
+          <div class="relative dropdown">
+            <button class="hover:text-purple-200 font-medium transition flex items-center gap-1">
+              Top Up
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="dropdown-menu hidden absolute left-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-2">
+              <a href="topup.html#mlbb" class="block px-4 py-2 text-gray-800 dark:text-gray-200 hover:bg-purple-100 dark:hover:bg-purple-900">Mobile Legends</a>
+              <a href="topup.html#ff" class="block px-4 py-2 text-gray-800 dark:text-gray-200 hover:bg-purple-100 dark:hover:bg-purple-900">Free Fire</a>
+              <a href="topup.html#pubg" class="block px-4 py-2 text-gray-800 dark:text-gray-200 hover:bg-purple-100 dark:hover:bg-purple-900">PUBG Mobile</a>
+              <a href="topup.html#genshin" class="block px-4 py-2 text-gray-800 dark:text-gray-200 hover:bg-purple-100 dark:hover:bg-purple-900">Genshin Impact</a>
+            </div>
+          </div>
+          <a href="promo.html" class="hover:text-purple-200 font-medium transition">Promo</a>
+          <a href="about.html" class="text-white font-bold">About As</a>
+          <a href="artikel.html" class="text-white font-bold">Artikel</a>
+          <a href="faq.html" class="hover:text-purple-200 font-medium transition">FAQ</a>
+          <div class="relative dropdown">
+            <button class="hover:text-purple-200 font-medium transition flex items-center gap-1">
+              Lainnya
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="dropdown-menu hidden absolute left-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-2">
+              <a href="kontak.html" class="block px-4 py-2 text-gray-800 dark:text-gray-200 hover:bg-purple-100 dark:hover:bg-purple-900">Kontak Kami</a>
+              <a href="beranda.html" class="block px-4 py-2 text-gray-800 dark:text-gray-200 hover:bg-purple-100 dark:hover:bg-purple-900">About Us</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="toggleTheme()" class="p-2 rounded-lg hover:bg-purple-600 transition">
+            <svg id="themeIcon" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+            </svg>
+          </button>
+          <button class="px-5 py-2 bg-white text-purple-700 rounded-lg font-semibold hover:bg-purple-100 transition">
+            Masuk
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <section class="max-w-7xl mx-auto px-4 py-16 text-center">
+    <h1 class="text-5xl font-bold text-gray-900 dark:text-white mb-4">
+      Artikel & Tips Gaming 📰
+    </h1>
+    <p class="text-xl text-gray-600 dark:text-gray-300">
+      Informasi terbaru seputar dunia gaming dan tips top up
+    </p>
+  </section>
+
+  <!-- FILTER KATEGORI -->
+  <section class="max-w-7xl mx-auto px-4 mb-12">
+    <div class="flex flex-wrap gap-3 justify-center">
+      <button onclick="filterArtikel('all')" class="artikel-filter px-6 py-2 bg-purple-600 text-white rounded-full font-semibold hover:bg-purple-700 transition">
+        Semua
+      </button>
+      <button onclick="filterArtikel('tips')" class="artikel-filter px-6 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full font-semibold hover:bg-purple-100 dark:hover:bg-purple-900 transition">
+        Tips & Trik
+      </button>
+      <button onclick="filterArtikel('news')" class="artikel-filter px-6 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full font-semibold hover:bg-purple-100 dark:hover:bg-purple-900 transition">
+        Berita Game
+      </button>
+      <button onclick="filterArtikel('guide')" class="artikel-filter px-6 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full font-semibold hover:bg-purple-100 dark:hover:bg-purple-900 transition">
+        Panduan
+      </button>
+      <button onclick="filterArtikel('promo')" class="artikel-filter px-6 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full font-semibold hover:bg-purple-100 dark:hover:bg-purple-900 transition">
+        Info Promo
+      </button>
+    </div>
+  </section>
+
+  <!-- FEATURED ARTICLE -->
+  <section class="max-w-7xl mx-auto px-4 pb-12">
+    <div class="bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl overflow-hidden shadow-xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+        <div class="p-12 text-white flex flex-col justify-center">
+          <span class="bg-white bg-opacity-20 text-white px-4 py-1 rounded-full text-sm font-semibold inline-block w-fit mb-4">
+            Featured
+          </span>
+          <h2 class="text-4xl font-bold mb-4">Tips Hemat Top Up Game di 2025</h2>
+          <p class="text-purple-100 mb-6 text-lg">
+            Pelajari cara-cara cerdas untuk menghemat budget top up game favoritmu tanpa mengurangi keseruan bermain.
+          </p>
+          <div class="flex items-center gap-4 text-purple-100 mb-6">
+            <span>📅 2 November 2025</span>
+            <span>👁️ 15.2K views</span>
+          </div>
+          <button class="px-6 py-3 bg-white text-purple-600 rounded-lg font-semibold hover:bg-purple-50 transition w-fit">
+            Baca Selengkapnya
+          </button>
+        </div>
+        <div class="h-64 md:h-auto bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center">
+          <span class="text-9xl">💎</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIKEL GRID -->
+  <section class="max-w-7xl mx-auto px-4 pb-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Artikel 1 -->
+      <div class="artikel-item bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2" data-category="tips">
+        <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
+          <span class="text-7xl">🎮</span>
+        </div>
+        <div class="p-6">
+          <span class="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-semibold">
+            Tips & Trik
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mt-4 mb-2">
+            Cara Mendapatkan Skin Gratis di Mobile Legends
+          </h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            Temukan berbagai cara untuk mendapatkan skin ML favorit tanpa harus mengeluarkan uang...
+          </p>
+          <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+            <span>📅 1 Nov 2025</span>
+            <span>👁️ 8.5K</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artikel 2 -->
+      <div class="artikel-item bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2" data-category="news">
+        <div class="h-48 bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+          <span class="text-7xl">🔥</span>
+        </div>
+        <div class="p-6">
+          <span class="bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300 px-3 py-1 rounded-full text-xs font-semibold">
+            Berita Game
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mt-4 mb-2">
+            Update Terbaru Free Fire: Fitur Baru & Event Spesial
+          </h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            Garena rilis update besar untuk Free Fire dengan berbagai fitur menarik dan event eksklusif...
+          </p>
+          <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+            <span>📅 31 Okt 2025</span>
+            <span>👁️ 12K</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artikel 3 -->
+      <div class="artikel-item bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2" data-category="guide">
+        <div class="h-48 bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center">
+          <span class="text-7xl">📖</span>
+        </div>
+        <div class="p-6">
+          <span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 px-3 py-1 rounded-full text-xs font-semibold">
+            Panduan
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mt-4 mb-2">
+            Panduan Lengkap Top Up PUBG Mobile untuk Pemula
+          </h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            Step by step cara melakukan top up UC PUBG Mobile dengan aman dan mudah...
+          </p>
+          <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+            <span>📅 30 Okt 2025</span>
+            <span>👁️ 6.8K</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artikel 4 -->
+      <div class="artikel-item bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2" data-category="tips">
+        <div class="h-48 bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center">
+          <span class="text-7xl">⚔️</span>
+        </div>
+        <div class="p-6">
+          <span class="bg-pink-100 dark:bg-pink-900 text-pink-700 dark:text-pink-300 px-3 py-1 rounded-full text-xs font-semibold">
+            Tips & Trik
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mt-4 mb-2">
+            5 Hero Terkuat di Mobile Legends Season Ini
+          </h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            Rekomendasi hero yang wajib kamu coba untuk naik rank dengan cepat di season ini...
+          </p>
+          <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+            <span>📅 29 Okt 2025</span>
+            <span>👁️ 9.2K</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artikel 5 -->
+      <div class="artikel-item bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2" data-category="promo">
+        <div class="h-48 bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center">
+          <span class="text-7xl">🎁</span>
+        </div>
+        <div class="p-6">
+          <span class="bg-yellow-100 dark:bg-yellow-900 text-yellow-700 dark:text-yellow-300 px-3 py-1 rounded-full text-xs font-semibold">
+            Info Promo
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mt-4 mb-2">
+            Promo Spesial November: Diskon hingga 30%!
+          </h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            Jangan lewatkan promo spesial bulan November dengan diskon fantastis untuk semua game...
+          </p>
+          <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+            <span>📅 28 Okt 2025</span>
+            <span>👁️ 15K</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artikel 6 -->
+      <div class="artikel-item bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2" data-category="guide">
+        <div class="h-48 bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center">
+          <span class="text-7xl">🌟</span>
+        </div>
+        <div class="p-6">
+          <span class="bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 px-3 py-1 rounded-full text-xs font-semibold">
+            Panduan
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mt-4 mb-2">
+            Cara Mendapatkan Karakter Baru di Genshin Impact
+          </h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            Strategi dan tips untuk mendapatkan karakter impian di Genshin Impact...
+          </p>
+          <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+            <span>📅 27 Okt 2025</span>
+            <span>👁️ 7.3K</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artikel 7 -->
+      <div class="artikel-item bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2" data-category="news">
+        <div class="h-48 bg-gradient-to-br from-red-500 to-pink-500 flex items-center justify-center">
+          <span class="text-7xl">🎯</span>
+        </div>
+        <div class="p-6">
+          <span class="bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 px-3 py-1 rounded-full text-xs font-semibold">
+            Berita Game
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mt-4 mb-2">
+            Tournament MLBB Profesional: Jadwal & Hadiah
+          </h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            Info lengkap tentang turnamen Mobile Legends profesional dengan total hadiah milyaran rupiah...
+          </p>
+          <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+            <span>📅 26 Okt 2025</span>
+            <span>👁️ 11K</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artikel 8 -->
+      <div class="artikel-item bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2" data-category="tips">
+        <div class="h-48 bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center">
+          <span class="text-7xl">💡</span>
+        </div>
+        <div class="p-6">
+          <span class="bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300 px-3 py-1 rounded-full text-xs font-semibold">
+            Tips & Trik
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mt-4 mb-2">
+            Strategi Jitu Menang di Free Fire Ranked Mode
+          </h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            Tips dan strategi untuk meningkatkan win rate di mode ranked Free Fire...
+          </p>
+          <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+            <span>📅 25 Okt 2025</span>
+            <span>👁️ 10K</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artikel 9 -->
+      <div class="artikel-item bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2" data-category="promo">
+        <div class="h-48 bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center">
+          <span class="text-7xl">🎉</span>
+        </div>
+        <div class="p-6">
+          <span class="bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 px-3 py-1 rounded-full text-xs font-semibold">
+            Info Promo
+          </span>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mt-4 mb-2">
+            Bonus Diamond untuk Member Baru Kiztore
+          </h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">
+            Dapatkan bonus diamond gratis dengan mendaftar sebagai member Kiztore sekarang juga...
+          </p>
+          <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+            <span>📅 24 Okt 2025</span>
+            <span>👁️ 13K</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="flex justify-center gap-2 mt-12">
+      <button class="px-4 py-2 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition">
+        1
+      </button>
+      <button class="px-4 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-purple-100 dark:hover:bg-purple-900 transition">
+        2
+      </button>
+      <button class="px-4 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-purple-100 dark:hover:bg-purple-900 transition">
+        3
+      </button>
+      <button class="px-4 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-purple-100 dark:hover:bg-purple-900 transition">
+        Selanjutnya →
+      </button>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="max-w-5xl mx-auto px-4 pb-20">
+    <div class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-12 text-center text-white">
+      <h2 class="text-3xl font-bold mb-4">Dapatkan Artikel Terbaru!</h2>
+      <p class="text-xl mb-6">Subscribe newsletter kami untuk mendapatkan tips gaming terbaru</p>
+      <div class="flex gap-4 max-w-md mx-auto">
+        <input 
+          type="email" 
+          placeholder="Email kamu..."
+          class="flex-1 px-6 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-purple-300"
+        />
+        <button class="px-8 py-3 bg-white text-purple-600 rounded-lg font-semibold hover:bg-purple-50 transition whitespace-nowrap">
+          Subscribe
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-purple-800 dark:bg-purple-950 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="font-bold text-xl mb-4">Kiztore</h3>
+          <p class="text-purple-200">Sahabat Para Gamers</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Navigasi</h4>
+          <ul class="space-y-2 text-purple-200">
+            <li><a href="index.html" class="hover:text-white">Beranda</a></li>
+            <li><a href="topup.html" class="hover:text-white">Top Up</a></li>
+            <li><a href="promo.html" class="hover:text-white">Promo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Bantuan</h4>
+          <ul class="space-y-2 text-purple-200">
+            <li><a href="faq.html" class="hover:text-white">FAQ</a></li>
+            <li><a href="kontak.html" class="hover:text-white">Kontak</a></li>
+            <li><a href="beranda.html" class="hover:text-white">Tentang Kami</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Ikuti Kami</h4>
+          <div class="flex gap-4">
+            <a href="#" class="text-2xl hover:text-purple-300">📘</a>
+            <a href="#" class="text-2xl hover:text-purple-300">📷</a>
+            <a href="#" class="text-2xl hover:text-purple-300">🐦</a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-purple-700 mt-8 pt-8 text-center text-purple-200">
+        © Yudha Fahar Marsetyo A12.2024.07229.
+      </div>
+      <span id="clock"></span>
+    </div>
+  
+
+  <script>
+    // Theme Toggle
+    function toggleTheme() {
+      const body = document.body;
+      const themeIcon = document.getElementById('themeIcon');
+      
+      if (body.classList.contains('light-mode')) {
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        themeIcon.innerHTML = '<path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>';
+      } else {
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        themeIcon.innerHTML = '<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>';
+      }
+    }
+
+    // Page Navigation
+    function showPage(pageName) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+      
+      const targetPage = document.getElementById(pageName + 'Page');
+      if (targetPage) {
+        targetPage.classList.add('active');
+        window.scrollTo(0, 0);
+      }
+    }
+
+    // FAQ Toggle
+    function toggleFAQ(button) {
+      const answer = button.nextElementSibling;
+      const icon = button.querySelector('svg');
+      
+      answer.classList.toggle('open');
+      icon.classList.toggle('rotate-180');
+    }
+
+    // Contact Form Handler
+    function handleContactForm(event) {
+      event.preventDefault();
+      alert('Terima kasih! Pesan Anda telah terkirim. Tim kami akan segera menghubungi Anda.');
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
